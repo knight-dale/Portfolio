@@ -317,6 +317,24 @@ img{display:block;max-width:100%;}
   text-align:right;
   max-width:18rem;
 }
+.profile-note{
+  display:flex;
+  flex-direction:column;
+  gap:0.3rem;
+  line-height:1.45;
+}
+.profile-degree{
+  color:var(--paper);
+  font-family:var(--display);
+  font-size:0.92rem;
+  font-weight:600;
+}
+.profile-year{
+  color:var(--hud);
+  font-size:0.68rem;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+}
 
 .about-grid{
   display:grid;
@@ -381,51 +399,62 @@ img{display:block;max-width:100%;}
 .grid{
   display:grid;
   grid-template-columns:repeat(auto-fit, minmax(270px, 1fr));
-  gap:1.5px;
-  background:var(--line);
-  border:1px solid var(--line);
+  gap:1rem;
+  align-items:stretch;
 }
 
 .card{
   background:var(--bg);
-  padding:1.6rem;
-  transition:background 0.25s;
+  border:1px solid var(--line);
+  padding:1.25rem;
+  transition:background 0.25s, border-color 0.25s, transform 0.25s;
   position:relative;
+  display:flex;
+  flex-direction:column;
+  min-width:0;
 }
-.card:hover{background:var(--bg-alt);}
+.card:hover{background:var(--bg-alt);border-color:var(--line-strong);transform:translateY(-3px);}
 
 .card .thumb{
   width:100%;
-  aspect-ratio:16/10;
+  aspect-ratio:16/9;
   background:var(--bg-alt);
   border:1px solid var(--line);
-  margin-bottom:1.1rem;
+  margin-bottom:1.25rem;
   overflow:hidden;
   display:flex;
   align-items:center;
   justify-content:center;
+  position:relative;
 }
-.card .thumb img{width:100%;height:100%;object-fit:cover;}
-.card .thumb i{font-size:1.8rem;color:var(--muted);}
+.card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform 0.45s ease;}
+.card:hover .thumb img{transform:scale(1.035);}
+.card .thumb.brand-thumb{background:#fff;}
+.card .thumb.brand-thumb img{object-fit:contain;padding:0.7rem;}
+.card .thumb i{font-size:1.8rem;color:var(--hud);}
 
 .card h4{
   font-family:var(--display);
   font-weight:600;
   font-size:1.08rem;
-  margin-bottom:0.5rem;
+  line-height:1.3;
+  margin-bottom:0.65rem;
 }
 
 .card p{
   color:var(--muted);
   font-size:0.9rem;
-  margin-bottom:1rem;
+  line-height:1.7;
+  margin-bottom:1.1rem;
+  flex:1 0 auto;
 }
 
 .card .tags{
   display:flex;
   flex-wrap:wrap;
   gap:0.4rem;
-  margin-bottom:1rem;
+  margin-top:auto;
+  margin-bottom:0.9rem;
 }
 .card .tags span{
   font-family:var(--mono);
@@ -448,6 +477,8 @@ img{display:block;max-width:100%;}
   align-items:center;
   gap:0.4rem;
   transition:gap 0.25s;
+  align-self:flex-start;
+  line-height:1.6;
 }
 .card .visit:hover{gap:0.7rem;}
 
